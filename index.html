@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Token Queue System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏦 Bank Token Queue System</h1>
+                <p class="subtitle">Efficient Queue Management System</p>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Customer Section (ordered) -->
+            <div class="panel customer-panel">
+                <h2>Customer Section</h2>
+                <div class="section-content">
+                    <p class="section-description">Get your token and join the queue</p>
+                    
+                    <div class="form-group">
+                        <label for="customerName">Name:</label>
+                        <input type="text" id="customerName" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceType">Service Type:</label>
+                        <select id="serviceType">
+                            <option value="deposits">Deposits</option>
+                            <option value="withdrawals">Withdrawals</option>
+                            <option value="loans">Loans</option>
+                            <option value="accounts">New Accounts</option>
+                        </select>
+                    </div>
+
+                    <button id="getTokenBtn" class="btn btn-primary">Get Token</button>
+
+                    <div id="tokenInfo" class="token-info hidden">
+                        <h3>Your Token</h3>
+                        <div class="token-display" id="tokenDisplay">T-0000</div>
+                        <p class="position-info">You are <span id="positionInfo">-</span> in the queue</p>
+                        <button id="cancelTokenBtn" class="btn btn-danger">Cancel Token</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Center Panel - Queue Display -->
+            <div class="panel queue-panel">
+                <h2>Queue Status</h2>
+                <div class="queue-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Current:</span>
+                        <span class="stat-value" id="currentToken">-</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Total in Queue:</span>
+                        <span class="stat-value" id="totalInQueue">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Waiting:</span>
+                        <span class="stat-value" id="averageWait">-</span>
+                    </div>
+                </div>
+
+                <div class="queue-display">
+                    <h3>Active Queue</h3>
+                    <div id="queueList" class="queue-list">
+                        <p class="empty-state">No tokens yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Staff Section (ordered) -->
+            <div class="panel staff-panel">
+                <h2>Staff Section</h2>
+                <div class="section-content">
+                    <p class="section-description">Admin & Staff controls</p>
+
+                    <div class="staff-controls">
+                        <div class="control-group">
+                            <label>Counter Number:</label>
+                            <select id="counterNumber">
+                                <option value="1">Counter 1</option>
+                                <option value="2">Counter 2</option>
+                                <option value="3">Counter 3</option>
+                                <option value="4">Counter 4</option>
+                            </select>
+                        </div>
+
+                        <button id="callNextBtn" class="btn btn-success">Call Next Token</button>
+                        <button id="skipTokenBtn" class="btn btn-warning">Skip Token</button>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Today's Summary</h3>
+                        <div class="summary-stats">
+                            <div class="summary-item">
+                                <span class="summary-label">Served:</span>
+                                <span class="summary-value" id="servedCount">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Skipped:</span>
+                                <span class="summary-value" id="skippedCount">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Pending:</span>
+                                <span class="summary-value" id="pendingCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                    <button id="resetBtn" class="btn btn-danger">Reset All</button>
+                </div>
+            </div>
+                    </div>
+                </div>
+
+                <div class="queue-display">
+                    <h3>Active Queue</h3>
+                    <div id="queueList" class="queue-list">
+                        <p class="empty-state">No tokens yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Customer Section (moved) -->
+            <div class="panel customer-panel">
+                <h2>Customer Section</h2>
+                <div class="section-content">
+                    <p class="section-description">Get your token and join the queue</p>
+                    
+                    <div class="form-group">
+                        <label for="customerName">Name:</label>
+                        <input type="text" id="customerName" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceType">Service Type:</label>
+                        <select id="serviceType">
+                            <option value="deposits">Deposits</option>
+                            <option value="withdrawals">Withdrawals</option>
+                            <option value="loans">Loans</option>
+                            <option value="accounts">New Accounts</option>
+                        </select>
+                    </div>
+
+                    <button id="getTokenBtn" class="btn btn-primary">Get Token</button>
+
+                    <div id="tokenInfo" class="token-info hidden">
+                        <h3>Your Token</h3>
+                        <div class="token-display" id="tokenDisplay">T-0000</div>
+                        <p class="position-info">You are <span id="positionInfo">-</span> in the queue</p>
+                        <button id="cancelTokenBtn" class="btn btn-danger">Cancel Token</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Bank Token Queue System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
